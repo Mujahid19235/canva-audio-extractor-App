@@ -9,6 +9,7 @@ import {
   SegmentedControl,
   Text,
   Title,
+  TruncatedText,
 } from "@canva/app-ui-kit";
 import { addAudioTrack } from "@canva/design";
 import { useRef, useState } from "react";
@@ -102,7 +103,8 @@ export const App = () => {
       setStatus({
         tone: "critical",
         text: intl.formatMessage({
-          defaultMessage: "The selected file is empty.",
+          defaultMessage:
+            "The selected file is empty (0 bytes). Please choose a valid video file up to 250 MB.",
           description: "Error shown when the user selects an empty video file.",
         }),
       });
@@ -114,7 +116,8 @@ export const App = () => {
       setStatus({
         tone: "critical",
         text: intl.formatMessage({
-          defaultMessage: "Video must be 250 MB or smaller.",
+          defaultMessage:
+            "File is too large. Maximum allowed video size is 250 MB.",
           description:
             "Error shown when the selected video exceeds Canva's 250 MB limit.",
         }),
@@ -127,7 +130,8 @@ export const App = () => {
       setStatus({
         tone: "critical",
         text: intl.formatMessage({
-          defaultMessage: "Please select a supported video file (MP4, MOV, WebM).",
+          defaultMessage:
+            "Unsupported file format. Please select a video file (MP4, MOV, WebM, MKV, AVI) up to 250 MB.",
           description:
             "Error shown when the selected file is not a supported video format.",
         }),
@@ -151,7 +155,8 @@ export const App = () => {
     setStatus({
       tone: "critical",
       text: intl.formatMessage({
-        defaultMessage: "Please select a supported video file (MP4, MOV, WebM).",
+        defaultMessage:
+          "Unsupported file format. Please select a video file (MP4, MOV, WebM, MKV, AVI) up to 250 MB.",
         description:
           "Error shown when the selected file is rejected by the file picker.",
       }),
@@ -287,6 +292,11 @@ export const App = () => {
                 <Button
                   variant="secondary"
                   stretch
+                  tooltipLabel={intl.formatMessage({
+                    defaultMessage: "Select a video in editor or Uploads",
+                    description:
+                      "Tooltip for the interactive button prompt when no video is selected.",
+                  })}
                   onClick={() => setShowCanvasGuide((prev) => !prev)}
                 >
                   {intl.formatMessage({
@@ -330,6 +340,11 @@ export const App = () => {
                       <Button
                         variant="tertiary"
                         stretch
+                        tooltipLabel={intl.formatMessage({
+                          defaultMessage: "Choose From Device",
+                          description:
+                            "Tooltip for shortcut button to open the device file picker.",
+                        })}
                         onClick={handleOpenDeviceFilePicker}
                       >
                         {intl.formatMessage({
@@ -339,12 +354,20 @@ export const App = () => {
                         })}
                       </Button>
                     </div>
+                    <TruncatedText size="small" tone="secondary" lineClamp={2}>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Accepted: MP4, MOV, WebM, MKV, AVI (max 250 MB).",
+                        description:
+                          "Upload requirements shown under the fallback device picker.",
+                      })}
+                    </TruncatedText>
                   </Rows>
                 )}
                 {localFile && (
-                  <Text size="small" tone="secondary">
+                  <TruncatedText size="small" tone="secondary">
                     {localFile.name}
-                  </Text>
+                  </TruncatedText>
                 )}
                 <div
                   ref={hiddenFileInputContainerRef}
@@ -392,10 +415,18 @@ export const App = () => {
               onDropAcceptedFiles={handleAcceptedFiles}
               onDropRejectedFiles={handleRejectedFiles}
             />
+            <TruncatedText size="small" tone="secondary" lineClamp={2}>
+              {intl.formatMessage({
+                defaultMessage:
+                  "Accepted: MP4, MOV, WebM, MKV, AVI (max 250 MB).",
+                description:
+                  "Upload requirements shown under the device file picker.",
+              })}
+            </TruncatedText>
             {localFile && (
-              <Text size="small" tone="secondary">
+              <TruncatedText size="small" tone="secondary">
                 {localFile.name}
-              </Text>
+              </TruncatedText>
             )}
           </Rows>
         )}
@@ -403,6 +434,11 @@ export const App = () => {
         <div className={styles.extractButtonWrap}>
           <Button
             variant="primary"
+            tooltipLabel={intl.formatMessage({
+              defaultMessage: "Extract",
+              description:
+                "Tooltip for primary action button to extract audio.",
+            })}
             onClick={handleExtract}
             disabled={!hasValidSource || isProcessing}
             stretch
@@ -418,12 +454,12 @@ export const App = () => {
           <div className={styles.progressCard} aria-live="polite">
             <div className={styles.progressStep}>
               <div className={styles.progressHeader}>
-                <Text size="small">
+                <TruncatedText size="small">
                   {intl.formatMessage({
                     defaultMessage: "Step 1 — Extracting Audio",
                     description: "Heading for the first stage of audio extraction.",
                   })}
-                </Text>
+                </TruncatedText>
                 {step1State === "completed" && (
                   <span
                     className={styles.progressCheck}
@@ -457,23 +493,23 @@ export const App = () => {
                   <div className={styles.progressFillDone} />
                 )}
               </div>
-              <Text size="small" tone="secondary">
+              <TruncatedText size="small" tone="secondary">
                 {intl.formatMessage({
                   defaultMessage: "Extracting MP3 audio...",
                   description:
                     "Status text shown for the audio extraction stage.",
                 })}
-              </Text>
+              </TruncatedText>
             </div>
 
             <div className={styles.progressStep}>
               <div className={styles.progressHeader}>
-                <Text size="small">
+                <TruncatedText size="small">
                   {intl.formatMessage({
                     defaultMessage: "Step 2 — Uploading to Canva",
                     description: "Heading for the second stage of uploading audio to Canva.",
                   })}
-                </Text>
+                </TruncatedText>
                 {step2State === "completed" && (
                   <span
                     className={styles.progressCheck}
@@ -513,13 +549,13 @@ export const App = () => {
                   <div className={styles.progressFillDone} />
                 )}
               </div>
-              <Text size="small" tone="secondary">
+              <TruncatedText size="small" tone="secondary">
                 {intl.formatMessage({
                   defaultMessage: "Uploading audio to Canva...",
                   description:
                     "Status text shown for the Canva upload stage.",
                 })}
-              </Text>
+              </TruncatedText>
             </div>
           </div>
         )}

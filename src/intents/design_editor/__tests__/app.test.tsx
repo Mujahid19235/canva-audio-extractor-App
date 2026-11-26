@@ -140,9 +140,8 @@ describe("Audio Extractor App", () => {
       } as Response)
       .mockResolvedValueOnce({ ok: true } as Response);
 
-    const { container, getByRole, findByText } = renderInTestProvider(
-      <App />,
-    );
+    const { container, getByRole, findByText, findAllByText } =
+      renderInTestProvider(<App />);
 
     const fileInput = container.querySelector(
       'input[type="file"]',
@@ -153,7 +152,7 @@ describe("Audio Extractor App", () => {
     });
     fireEvent.change(fileInput, { target: { files: [videoFile] } });
 
-    await findByText("clip.mp4");
+    expect((await findAllByText("clip.mp4")).length).toBeGreaterThan(0);
 
     fireEvent.click(getByRole("button", { name: "Extract" }));
 
@@ -240,7 +239,7 @@ describe("Audio Extractor App", () => {
       } as Response)
       .mockResolvedValueOnce({ ok: true } as Response);
 
-    const { container, getByRole, findByText, getAllByLabelText } =
+    const { container, getByRole, findByText, findAllByText, getAllByLabelText } =
       renderInTestProvider(<App />);
 
     expect(getByRole("radiogroup")).toBeTruthy();
@@ -271,14 +270,18 @@ describe("Audio Extractor App", () => {
     });
     fireEvent.change(fileInput, { target: { files: [videoFile] } });
 
-    await findByText("fallback.mp4");
+    expect((await findAllByText("fallback.mp4")).length).toBeGreaterThan(0);
     expect(selectedInCanvaTab.getAttribute("aria-checked")).toBe("true");
     expect(extractBtn.getAttribute("aria-disabled")).not.toBe("true");
 
     fireEvent.click(extractBtn);
 
-    await findByText(/Step 1 — Extracting Audio/);
-    await findByText(/Step 2 — Uploading to Canva/);
+    expect(
+      (await findAllByText(/Step 1 — Extracting Audio/)).length,
+    ).toBeGreaterThan(0);
+    expect(
+      (await findAllByText(/Step 2 — Uploading to Canva/)).length,
+    ).toBeGreaterThan(0);
     await findByText(
       /Audio extracted, uploaded to Canva, and added to your design/i,
     );

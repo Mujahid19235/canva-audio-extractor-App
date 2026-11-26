@@ -47,6 +47,12 @@
   border-radius: 0 !important;
 }
 
+.sourceSwitchWrap [role="radiogroup"] button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .sourceSwitchWrap [role="radiogroup"] button[aria-checked="true"] {
   background-color: #7d2ae8 !important;
   color: #ffffff !important;
